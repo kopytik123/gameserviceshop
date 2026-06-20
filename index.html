@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Game Service Shop</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0a0a0a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+/* HEADER */
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px;
+    text-align:center;
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(10px);
+}
+
+.logo{
+    color:#ffd700;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* HERO */
+.hero{
+    padding:140px 20px 40px;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:48px;
+    color:#ffd700;
+}
+
+.hero p{
+    color:#aaa;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+    padding:40px;
+}
+
+.card{
+    width:280px;
+    background:#1a1a1a;
+    padding:25px;
+    border-radius:15px;
+    border:1px solid #333;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:#ffd700;
+}
+
+.price{
+    color:#ffd700;
+    margin:10px 0;
+    font-size:18px;
+}
+.note{
+    color:#aaa;
+    font-size:14px;
+    margin:8px 0;
+    font-style:italic;
+}
+/* BUTTONS */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:8px;
+    background:#ffd700;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* LINKS */
+.links{
+    text-align:center;
+    padding:30px;
+}
+
+.links a{
+    display:inline-block;
+    margin:10px;
+    padding:12px 20px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.tg{
+    background:#229ED9;
+    color:white;
+}
+
+.status{
+    background:#444;
+    color:white;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.8);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    width:320px;
+    background:#1a1a1a;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    border:1px solid #444;
+}
+
+.close{
+    margin-top:10px;
+    background:#444;
+    color:white;
+}
+
+/* FOOTER */
+.legal{
+    margin-top:60px;
+    padding:40px 20px;
+    background:#0d0d0d;
+    border-top:1px solid #222;
+    text-align:center;
+}
+
+.legal-box a{
+    color:#aaa;
+    text-decoration:none;
+    display:block;
+    margin:5px 0;
+}
+
+.copy{
+    color:#555;
+    font-size:12px;
+}
+
+.info-box{
+    width:90%;
+    max-width:700px;
+    margin:20px auto;
+    padding:20px;
+    background:#1a1a1a;
+    border:1px solid #333;
+    border-radius:15px;
+    text-align:center;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<header>
+    <div class="logo">GAME SERVICE SHOP</div>
+</header>
+
+<section class="hero">
+    <h1>Игровые услуги</h1>
+    <p>Быстро • Надёжно • Безопасно</p>
+
+<p style="color:#00ff66;margin-top:15px;">
+    🟢 Продавец онлайн
+</p>
+
+</section>
+
+
+<section class="cards">
+
+    <!-- 1 -->
+    <div class="card">
+    <h2>Поднятие ранга</h2>
+
+    <p class="note">Цену уточняйте у продавца</p>
+
+    <div class="price">300 ₽ / 1650 ₸</div>
+
+    <button onclick="openModal('rank')">Подробнее</button>
+    <button onclick="order('Поднятие ранга', 300)">Заказать</button>
+</div>
+
+    <!-- 2 -->
+    <div class="card">
+    <h2>Фарм ресурсов</h2>
+
+    <p class="note">Цену уточняйте у продавца</p>
+
+    <div class="price">200 ₽ / 1100 ₸</div>
+
+    <button onclick="openModal('farm')">Подробнее</button>
+    <button onclick="order('Фарм ресурсов', 200)">Заказать</button>
+</div>
+
+    <!-- 3 -->
+    <div class="card">
+    <h2>Игровая помощь</h2>
+
+    <p class="note">Цену уточняйте у продавца</p>
+
+    <div class="price">150 ₽ / 825 ₸</div>
+
+    <button onclick="openModal('help')">Подробнее</button>
+    <button onclick="order('Игровая помощь', 150)">Заказать</button>
+</div>
+
+</section>
+<div class="info-box">
+    ⭐ Рейтинг магазина: 4.9/5<br>
+    🛒 Выполнено заказов: 150+<br>
+    😊 Довольных клиентов: 98%
+</div>
+
+<section class="links">
+
+    <a class="tg" href="https://t.me/Sourness_sss" target="_blank">
+        Telegram
+    </a>
+
+    <a class="status" href="status.html">
+        Статус заказа
+    </a>
+
+    <a class="status" href="reviews.html">
+        Отзывы
+    </a>
+
+</section>
+
+<!-- FOOTER -->
+<div class="legal">
+
+    <div class="legal-box">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Условия использования</a>
+        <a href="reviews.html">Отзывы клиентов</a>
+        <a href="https://t.me/Sourness_sss" target="_blank">Поддержка</a>
+    </div>
+
+    <p class="copy">© 2026 Game Service Shop</p>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+    <div class="modal-content">
+        <h2 id="title"></h2>
+        <p id="text"></p>
+        <button class="close" onclick="closeModal()">Закрыть</button>
+    </div>
+</div>
+
+<script>
+
+/* MODAL */
+function openModal(type){
+
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+
+    if(type === "rank"){
+        title.innerText = "Поднятие ранга";
+        text.innerText = "Я поднимаю ваше звание вручную до нужного звания.";
+    }
+
+    if(type === "farm"){
+        title.innerText = "Фарм ресурсов";
+        text.innerText = "Фарм опыта, валюты и ресурсов на аккаунте.";
+    }
+
+    if(type === "help"){
+        title.innerText = "Игровая помощь";
+        text.innerText = "Помощь в квестах и прохождении БП.";
+    }
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display = "none";
+}
+
+/* ORDER (TELEGRAM) */
+function order(service, price){
+    window.open("https://t.me/gameserviceshop_bot", "_blank");
+}
+
+
+/* BACKGROUND */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for(let i=0;i<60;i++){
+    particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        r:Math.random()*2,
+        dx:(Math.random()-0.5),
+        dy:(Math.random()-0.5)
+    });
+}
+
+function animate(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let p of particles){
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if(p.x<0) p.x=canvas.width;
+        if(p.x>canvas.width) p.x=0;
+        if(p.y<0) p.y=canvas.height;
+        if(p.y>canvas.height) p.y=0;
+
+        ctx.fillStyle="rgba(255,215,0,0.5)";
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fill();
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>

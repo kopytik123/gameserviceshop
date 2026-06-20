@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Отзывы</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0a0a0a;
+    color:white;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,.6);
+    backdrop-filter:blur(10px);
+}
+
+h1{
+    color:#ffd700;
+}
+
+/* CONTAINER */
+.container{
+    max-width:600px;
+    margin:30px auto;
+    padding:20px;
+}
+
+/* REVIEW */
+.review{
+    background:#1a1a1a;
+    border:1px solid #333;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+.review b{
+    color:#ffd700;
+}
+
+/* FORM */
+.form{
+    background:#111;
+    padding:20px;
+    border-radius:12px;
+    margin-top:20px;
+}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#1a1a1a;
+    color:white;
+}
+
+textarea{
+    height:80px;
+    resize:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:#ffd700;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.back{
+    background:#444;
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Отзывы клиентов</h1>
+</header>
+
+<div class="container">
+
+    <div id="list"></div>
+
+    <div class="form">
+
+        <h3>Оставить отзыв</h3>
+
+        <input id="name" placeholder="Ваше имя">
+        <textarea id="text" placeholder="Ваш отзыв"></textarea>
+
+        <button onclick="addReview()">Отправить</button>
+
+    </div>
+
+    <button class="back" onclick="goBack()">Назад в магазин</button>
+
+</div>
+
+<script>
+
+function load(){
+
+    const list = JSON.parse(localStorage.getItem("reviews") || "[]");
+
+    const box = document.getElementById("list");
+    box.innerHTML = "";
+
+    list.forEach(r => {
+
+        const div = document.createElement("div");
+        div.className = "review";
+
+        div.innerHTML = `<b>${r.name}</b><br>${r.text}`;
+
+        box.appendChild(div);
+    });
+}
+
+function addReview(){
+
+    const name = document.getElementById("name").value;
+    const text = document.getElementById("text").value;
+
+    if(!name || !text){
+        alert("Заполните поля");
+        return;
+    }
+
+    let reviews = JSON.parse(localStorage.getItem("reviews") || "[]");
+
+    reviews.push({name, text});
+
+    localStorage.setItem("reviews", JSON.stringify(reviews));
+
+    document.getElementById("name").value = "";
+    document.getElementById("text").value = "";
+
+    load();
+}
+
+function goBack(){
+    window.location.href = "index.html";
+}
+
+load();
+
+</script>
+
+</body>
+</html>

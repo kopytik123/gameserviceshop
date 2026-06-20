@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Статус заказа</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0e0e0e;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.box{
+    width:360px;
+    background:#1a1a1a;
+    padding:25px;
+    border-radius:15px;
+    border:1px solid #333;
+    text-align:center;
+}
+
+h1{
+    color:#ffd700;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    background:#ffd700;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.back{
+    background:#444;
+    color:white;
+}
+
+.result{
+    margin-top:20px;
+    text-align:left;
+    color:#aaa;
+}
+
+.ok{ color:#00ff88; }
+.bad{ color:#ff4444; }
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Статус заказа</h1>
+
+    <input id="orderId" placeholder="Введите ID заказа">
+
+    <button onclick="check()">Проверить</button>
+
+    <button class="back" onclick="goBack()">
+        Вернуться в магазин
+    </button>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function check(){
+
+    const id = document.getElementById("orderId").value;
+    const result = document.getElementById("result");
+
+    const data = localStorage.getItem("order_" + id);
+
+    if(!data){
+        result.innerHTML = "<div class='bad'>🔴 Заказ не найден</div>";
+        return;
+    }
+
+    const order = JSON.parse(data);
+
+    result.innerHTML = `
+        <div class="ok">🟢 Заказ найден</div><br>
+        <b>ID:</b> ${order.id}<br>
+        <b>Услуга:</b> ${order.service}<br>
+        <b>Статус:</b> ${order.status}
+    `;
+}
+
+function goBack(){
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
